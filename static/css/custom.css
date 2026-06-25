@@ -1,0 +1,93 @@
+/* Custom styles for Game Tracker */
+
+/* Game cards */
+.game-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.game-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.game-card .badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+/* Collection badges */
+.badge-played, .badge-completed {
+    cursor: pointer;
+}
+
+/* Hero section */
+.hero-section {
+    padding: 5rem 0;
+    background: linear-gradient(to right, var(--bs-dark), var(--bs-gray-800));
+}
+
+/* Profile stats */
+.stat-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.stat-card .stat-number {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+/* Fixed height for image containers */
+.game-image-container {
+    height: 200px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Custom loading spinner */
+.loading-spinner {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    border: 0.25rem solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--bs-primary);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bs-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bs-secondary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--bs-primary);
+}

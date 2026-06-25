@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Game Tracker - Track Your Gaming Journey{% endblock %}
+
+{% block content %}
+<section class="hero-section text-light text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4">Track Your Gaming Journey</h1>
+                <p class="lead mb-5">Keep track of your personal game collection, mark games as played or completed, and never lose track of your gaming progress again.</p>
+                {% if current_user.is_authenticated %}
+                <div class="d-grid gap-3 d-md-flex justify-content-md-center">
+                    <a href="{{ url_for('games') }}" class="btn btn-primary btn-lg px-4">Browse Games</a>
+                    <a href="{{ url_for('collection') }}" class="btn btn-outline-light btn-lg px-4">My Collection</a>
+                </div>
+                {% else %}
+                <div class="d-grid gap-3 d-md-flex justify-content-md-center">
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-4">Get Started</a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-4">Login</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-5 text-center">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="fw-bold">Features</h2>
+                <p class="lead text-muted">Everything you need to manage your game collection</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-primary bg-gradient text-white rounded-3 mb-4">
+                            <i class="fas fa-list fa-2x p-3"></i>
+                        </div>
+                        <h3 class="fw-bold">Personal Collection</h3>
+                        <p class="text-muted">Add games to your personal collection and keep track of what you own.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-primary bg-gradient text-white rounded-3 mb-4">
+                            <i class="fas fa-check-circle fa-2x p-3"></i>
+                        </div>
+                        <h3 class="fw-bold">Track Progress</h3>
+                        <p class="text-muted">Mark games as played or completed to track your gaming progress.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-primary bg-gradient text-white rounded-3 mb-4">
+                            <i class="fas fa-search fa-2x p-3"></i>
+                        </div>
+                        <h3 class="fw-bold">Search Games</h3>
+                        <p class="text-muted">Easily find games and add them to your collection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-4 text-center">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="fw-bold">Getting Started</h2>
+                <p class="lead text-muted">Follow these simple steps to start tracking your games</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="display-4 fw-bold text-primary me-3">1</span>
+                            <h4 class="card-title mb-0">Create an Account</h4>
+                        </div>
+                        <p class="card-text">Sign up with your email address to create your personal game tracker account.</p>
+                        {% if not current_user.is_authenticated %}
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-primary">Sign Up Now</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="display-4 fw-bold text-primary me-3">2</span>
+                            <h4 class="card-title mb-0">Browse Games</h4>
+                        </div>
+                        <p class="card-text">Explore our game library or search for your favorite games to add to your collection.</p>
+                        <a href="{{ url_for('games') }}" class="btn btn-outline-primary">Browse Games</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="display-4 fw-bold text-primary me-3">3</span>
+                            <h4 class="card-title mb-0">Track Progress</h4>
+                        </div>
+                        <p class="card-text">Mark games as played or completed and keep notes on your gaming journey.</p>
+                        {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('collection') }}" class="btn btn-outline-primary">View Collection</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if not current_user.is_authenticated %}
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="fw-bold mb-3">Ready to start tracking your games?</h2>
+                <p class="lead mb-4">Join thousands of gamers who are using Game Tracker to manage their collections and track their gaming progress.</p>
+                <div class="d-grid gap-2 d-md-flex">
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-4">Create an Account</a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-secondary btn-lg px-4">Login</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card bg-dark text-white shadow-lg">
+                    <div class="card-body p-5 text-center">
+                        <h3 class="fw-bold mb-4">Track Your Gaming Progress</h3>
+                        <div class="row text-start">
+                            <div class="col-6 mb-3">
+                                <div class="d-flex">
+                                    <i class="fas fa-check text-success me-2 mt-1"></i>
+                                    <div>Add games to collection</div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="d-flex">
+                                    <i class="fas fa-check text-success me-2 mt-1"></i>
+                                    <div>Track completion status</div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="d-flex">
+                                    <i class="fas fa-check text-success me-2 mt-1"></i>
+                                    <div>Keep notes on games</div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="d-flex">
+                                    <i class="fas fa-check text-success me-2 mt-1"></i>
+                                    <div>View game details</div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="d-flex">
+                                    <i class="fas fa-check text-success me-2 mt-1"></i>
+                                    <div>Search game library</div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="d-flex">
+                                    <i class="fas fa-check text-success me-2 mt-1"></i>
+                                    <div>Secure user accounts</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

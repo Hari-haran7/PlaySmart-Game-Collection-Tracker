@@ -1,0 +1,9 @@
+email-validator
+flask
+flask-login
+flask-sqlalchemy
+flask-wtf
+psycopg2-binary
+sqlalchemy
+werkzeug
+wtforms

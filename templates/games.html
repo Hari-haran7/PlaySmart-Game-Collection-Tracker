@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Games Library - Game Tracker{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h1 class="fw-bold mb-0">Games Library</h1>
+            <p class="lead text-muted">Browse and add games to your collection</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <div class="d-flex justify-content-md-end gap-2 align-items-center">
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-sort me-1"></i> Sort
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="sortDropdown">
+                        <li><a class="dropdown-item {% if current_sort == 'name' %}active{% endif %}" href="{{ url_for('games', sort='name') }}">Name (A-Z)</a></li>
+                        <li><a class="dropdown-item {% if current_sort == 'name_desc' %}active{% endif %}" href="{{ url_for('games', sort='name_desc') }}">Name (Z-A)</a></li>
+                        <li><a class="dropdown-item {% if current_sort == 'newest' %}active{% endif %}" href="{{ url_for('games', sort='newest') }}">Newest First</a></li>
+                    </ul>
+                </div>
+                
+                <a href="{{ url_for('search') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-search me-2"></i>Search Games
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {% if games.items %}
+    <div class="row mb-3">
+        <div class="col">
+            <p class="lead">
+                Showing {{ games.items|length }} of {{ games.total }} games (Page {{ games.page }} of {{ games.pages }})
+            </p>
+        </div>
+    </div>
+    
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+        {% for game in games.items %}
+        <div class="col">
+            <div class="card h-100 game-card shadow-sm">
+                <div class="game-image-container" style="height: 180px; overflow: hidden; display: flex; align-items: center; justify-content: center; background-color: rgba(0,0,0,0.05);">
+                    <img src="{{ game.image_url }}" class="card-img-top" alt="{{ game.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-truncate" title="{{ game.name }}">{{ game.name }}</h5>
+                    <p class="card-text small text-muted">{{ game.description|truncate(80) }}</p>
+                    <div class="mt-auto">
+                        {% if current_user.is_authenticated %}
+                            {% if game.id in user_games_ids %}
+                            <button class="btn btn-success w-100" disabled>
+                                <i class="fas fa-check me-2"></i>In Collection
+                            </button>
+                            {% else %}
+                            <button class="btn btn-primary w-100 add-to-collection" data-game-id="{{ game.id }}">
+                                <i class="fas fa-plus me-2"></i>Add to Collection
+                            </button>
+                            {% endif %}
+                        {% else %}
+                            <a href="{{ url_for('login') }}" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login to Add
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    <nav class="mt-5">
+        <ul class="pagination justify-content-center">
+            {% if games.has_prev %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('games', page=games.prev_num, sort=current_sort) }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+                <a class="page-link" href="#" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            {% endif %}
+            
+            {% for page_num in games.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                {% if page_num %}
+                    {% if games.page == page_num %}
+                    <li class="page-item active">
+                        <a class="page-link" href="{{ url_for('games', page=page_num, sort=current_sort) }}">{{ page_num }}</a>
+                    </li>
+                    {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('games', page=page_num, sort=current_sort) }}">{{ page_num }}</a>
+                    </li>
+                    {% endif %}
+                {% else %}
+                <li class="page-item disabled">
+                    <a class="page-link" href="#">...</a>
+                </li>
+                {% endif %}
+            {% endfor %}
+            
+            {% if games.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('games', page=games.next_num, sort=current_sort) }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+                <a class="page-link" href="#" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% else %}
+    <div class="text-center py-5">
+        <div class="mb-4">
+            <i class="fas fa-gamepad fa-5x text-muted"></i>
+        </div>
+        <h3 class="text-muted">No games available yet</h3>
+        <p class="mb-4">Check back soon for our growing games library!</p>
+        <a href="{{ url_for('init_sample_data') }}" class="btn btn-primary">
+            <i class="fas fa-magic me-2"></i>Initialize Sample Games
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

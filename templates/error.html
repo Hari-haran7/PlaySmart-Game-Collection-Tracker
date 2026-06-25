@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Error {{ error_code }} - Game Tracker{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="mb-4">
+                <span class="display-1 text-danger fw-bold">{{ error_code }}</span>
+            </div>
+            <h2 class="mb-4">{{ error_message }}</h2>
+            <p class="lead mb-5">{{ error_description if error_description else "Something went wrong. Please try again later." }}</p>
+            <div>
+                <a href="{{ url_for('index') }}" class="btn btn-primary">
+                    <i class="fas fa-home me-2"></i>Return Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
